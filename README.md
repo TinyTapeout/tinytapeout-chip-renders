@@ -12,6 +12,9 @@ The renders are generated using the [render.py](scripts/render.py) script, which
 
 ## Full Renders
 
+### Tiny Tapeout SKY 26d
+[![Tiny Tapeout SKY 26d](shuttles/ttsky26d/full_gds.png)](shuttles/ttsky26d/full_gds.png)
+
 ### Tiny Tapeout IHP 26b
 [![Tiny Tapeout IHP 26b](shuttles/ttihp26b/full_gds.png)](shuttles/ttihp26b/full_gds.png)
 
@@ -130,6 +133,7 @@ The renders are generated using the [render.py](scripts/render.py) script, which
 
 ## Logic Density Renders
 
+* [Tiny Tapeout SKY 26d](shuttles/ttsky26d/logic_density.png)
 * [Tiny Tapeout IHP 26b](shuttles/ttihp26b/logic_density.png)
 * [Tiny Tapeout SKY 26c](shuttles/ttsky26c/logic_density.png)
 * [Tiny Tapeout GF 0p3](shuttles/ttgf0p3/logic_density.png)
