@@ -139,7 +139,19 @@ def render_gds(
         raise ValueError(f"No bounding box found for '{BOUNDARY_LAYER}' layer")
     lv.zoom_box(bbox)
 
-    lv.save_image(output_path, int(bbox.width() * scale), int(bbox.height() * scale))
+    try:
+        lv.save_image(
+            output_path, int(bbox.width() * scale), int(bbox.height() * scale)
+        )
+    except TypeError as e:
+        logging.error(f"Failed to render: {e}")
+
+        if bbox.width() < 0 or bbox.height() < 0:
+            logging.error(
+                f"Is the technology set correctly? Attempting to render {gds_path} as {tech}"
+            )
+        raise
+
     lv.destroy()
 
 
@@ -150,7 +162,7 @@ def main(shuttle_id: str, scale: float = 1.0):
 
     if shuttle_id.startswith("ttihp"):
         tech = "ihp-sg13g2"
-    elif shuttle_id.startswith("ttgf"):
+    elif shuttle_id.startswith("ttgf") or shuttle_id.startswith("ttboat"):
         tech = "gf180mcuD"
     else:
         tech = "sky130A"
