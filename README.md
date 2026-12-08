@@ -11,6 +11,10 @@ For Tiny Tapeout 4 and later, the renders include the complete chip area, includ
 The renders are generated using the [render.py](scripts/render.py) script, which uses [klayout](https://www.klayout.org/) to render the GDS files. See [below](#regenerating-the-renders) for instructions on how to regenerate the renders.
 
 ## Full Renders
+
+### Tiny Tapeout GF 26d
+[![Tiny Tapeout GF 26d](shuttles/ttgf26d/full_gds.png)](shuttles/ttgf26d/full_gds.png)
+
 ### Tiny Tapeout GF 26c
 [![Tiny Tapeout GF 26c](shuttles/ttgf26c/full_gds.png)](shuttles/ttgf26c/full_gds.png)
 
@@ -138,6 +142,7 @@ The renders are generated using the [render.py](scripts/render.py) script, which
 
 ## Logic Density Renders
 
+* [Tiny Tapeout GF 26d](shuttles/ttgf26d/logic_density.png)
 * [Tiny Tapeout GF 26c](shuttles/ttgf26c/logic_density.png)
 * [Tiny Tapeout SKY 26e](shuttles/ttsky26e/logic_density.png)
 * [Tiny Tapeout SKY 26d](shuttles/ttsky26d/logic_density.png)
