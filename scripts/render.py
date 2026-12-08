@@ -24,11 +24,13 @@ TECHNOLOGIES = {
         "boundary": "prBoundary.boundary",
         "hide_layers": ["areaid.standardc", "areaid.lowTapDensity"],
         "logic_density_layers": ["li1.drawing", "li1.pin"],
+        "hide_cells": [],
     },
     "ihp-sg13g2": {
         "boundary": "EdgeSeal.boundary",
         "hide_layers": ["TopMetal2.nofill", "prBoundary.boundary"],
         "logic_density_layers": ["Via1.drawing", "Via3.drawing"],
+        "hide_cells": [],
     },
     "gf180mcuD": {
         "boundary": "PR_bndry",
@@ -42,6 +44,15 @@ TECHNOLOGIES = {
             "Metal5_Dummy",
             "PMNDMY",
             "V5_XTOR",
+        ],
+        "hide_cells": [
+            "COMP_FILL",
+            "POLY2_FILL",
+            "METAL1_FILL",
+            "METAL2_FILL",
+            "METAL3_FILL",
+            "METAL4_FILL",
+            "METAL5_FILL",
         ],
         "logic_density_layers": ["Contact", "Via1"],
     },
@@ -98,6 +109,7 @@ def render_gds(
     tech: str = "sky130A",
     only_layers: Optional[List[str]] = None,
     hide_layers: Optional[List[str]] = None,
+    hide_cells: Optional[List[str]] = None,
 ):
     BOUNDARY_LAYER = TECHNOLOGIES[tech]["boundary"]
 
@@ -134,6 +146,12 @@ def render_gds(
             layer.visible = layer_name not in hide_layers and layer_name != ""
         else:
             layer.visible = layer_name != ""  # Hides the fill layers
+
+    cv = lv.active_cellview()
+    for cell in cv.layout().each_cell():
+        if cell.name in hide_cells:
+            print(cell.name)
+            cv.hide_cell(cell)
 
     if bbox is None:
         raise ValueError(f"No bounding box found for '{BOUNDARY_LAYER}' layer")
@@ -176,6 +194,7 @@ def main(shuttle_id: str, scale: float = 1.0):
         scale=scale,
         tech=tech,
         hide_layers=tech_info["hide_layers"],
+        hide_cells=tech_info["hide_cells"],
     )
 
     logging.info(f"Rendering {png_dir / 'logic_density.png'}")
@@ -185,6 +204,7 @@ def main(shuttle_id: str, scale: float = 1.0):
         tech=tech,
         scale=scale,
         only_layers=tech_info["logic_density_layers"],
+        hide_cells=tech_info["hide_cells"],
     )
 
     if tech == "ihp-sg13g2":
@@ -202,6 +222,7 @@ def main(shuttle_id: str, scale: float = 1.0):
                 "TopMetal2.drawing",
                 "TopMetal2.filler",
             ],
+            hide_cells=tech_info["hide_cells"],
         )
 
 
