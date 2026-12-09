@@ -30,7 +30,40 @@ TECHNOLOGIES = {
         "boundary": "EdgeSeal.boundary",
         "hide_layers": ["TopMetal2.nofill", "prBoundary.boundary"],
         "logic_density_layers": ["Via1.drawing", "Via3.drawing"],
-        "hide_cells": [],
+        "hide_cells": [
+            # ttihp0p1
+            "tt_top_0",
+            # ttihp0p2
+            "tt_ihp_wrapper_fill_pattern",
+            # ttihp25a, ttihp0p3
+            "Act_FILL_CELL",
+            "GatP_FILL_CELL",
+            "Met1L_FILL_CELL",
+            "Met1S_FILL_CELL",
+            "Met2L_FILL_CELL",
+            "Met2S_FILL_CELL",
+            "Met3L_FILL_CELL",
+            "Met3S_FILL_CELL",
+            "Met4L_FILL_CELL",
+            "Met4S_FILL_CELL",
+            "Met5L_FILL_CELL",
+            "Met5S_FILL_CELL",
+            "TM1_FILL_CELL",
+            "TM2_FILL_CELL",
+            # ttihp25b and later
+            # (Act, GatP, TM1, TM2 reused)
+            "Met1_M_FILL_CELL",
+            "Met1_S_FILL_CELL",
+            "Met2_M_FILL_CELL",
+            "Met2_S_FILL_CELL",
+            "Met2_XS_FILL_CELL",
+            "Met3_M_FILL_CELL",
+            "Met3_S_FILL_CELL",
+            "Met4_M_FILL_CELL",
+            "Met4_S_FILL_CELL",
+            "Met5_M_FILL_CELL",
+            "Met5_S_FILL_CELL",
+        ],
     },
     "gf180mcuD": {
         "boundary": "PR_bndry",
@@ -151,6 +184,8 @@ def render_gds(
     for cell in cv.layout().each_cell():
         if cell.name in hide_cells:
             cv.hide_cell(cell)
+
+    lv.set_config("inst-visible", "false")
 
     if bbox is None:
         raise ValueError(f"No bounding box found for '{BOUNDARY_LAYER}' layer")
