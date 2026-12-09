@@ -150,7 +150,6 @@ def render_gds(
     cv = lv.active_cellview()
     for cell in cv.layout().each_cell():
         if cell.name in hide_cells:
-            print(cell.name)
             cv.hide_cell(cell)
 
     if bbox is None:
