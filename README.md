@@ -12,6 +12,9 @@ The renders are generated using the [render.py](scripts/render.py) script, which
 
 ## Full Renders
 
+### Tiny Tapeout GF 26g
+[![Tiny Tapeout GF 26g](shuttles/ttgf26g/full_gds.png)](shuttles/ttgf26g/full_gds.png)
+
 ### Tiny Tapeout BOAT 26
 [![Tiny Tapeout BOAT 26](shuttles/ttboat26/full_gds.png)](shuttles/ttboat26/full_gds.png)
 
@@ -151,6 +154,7 @@ The renders are generated using the [render.py](scripts/render.py) script, which
 
 ## Logic Density Renders
 
+* [Tiny Tapeout GF 26g](shuttles/ttgf26g/logic_density.png)
 * [Tiny Tapeout BOAT 26](shuttles/ttboat26/logic_density.png)
 * [Tiny Tapeout GF 26f](shuttles/ttgf26f/logic_density.png)
 * [Tiny Tapeout GF 26e](shuttles/ttgf26e/logic_density.png)
